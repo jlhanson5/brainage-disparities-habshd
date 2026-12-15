@@ -1,6 +1,6 @@
 # Racial and ethnic disparities in brain age algorithm performance
 
-Analysis code for Adkins & Hanson, "Racial and Ethnic Disparities in Brain Age Algorithm Performance" (Imaging Neuroscience, IMAG-25-0645, revision).
+Analysis code for Sen, Adkins, & Hanson, "Racial and Ethnic Disparities in Brain Age Algorithm Performance" (Imaging Neuroscience, IMAG-25-0645, revision).
 
 Six brain age algorithms (brainageR, USC, DeepBrainNet, ENIGMA, XGBoost [Kaufmann], Pyment) are compared across White, African American and Mexican American participants in HABS-HD (n = 2,898).
 
