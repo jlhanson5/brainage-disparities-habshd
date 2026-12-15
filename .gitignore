@@ -1,0 +1,7 @@
+# Allow-list: only analysis code and docs are tracked. HABS-HD data, participant-level
+# files and all outputs stay local (data use agreement).
+*
+!*/
+!*.R
+!README.md
+!.gitignore
