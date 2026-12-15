@@ -36,3 +36,7 @@ Prerequisites from the earlier pipeline (`legacy/`): `legacy/08_scanner_correcte
 `legacy/` holds the original-submission and first-revision pipelines. `archive/` holds figure design variants and analyses that were not adopted, kept for the record.
 
 R 4.6.2; MatchIt 4.8.2, cobalt, sandwich, lmtest, tidyverse, patchwork.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The license covers the code only, not HABS-HD data.
