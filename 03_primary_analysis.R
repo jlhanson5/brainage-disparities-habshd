@@ -226,9 +226,9 @@ run <- function(data, covars, label) {
 
 # -- PRIMARY ------------------------------------------------------------------
 P <- run(df, min_cov, "P_primary")
-ref20 <- read_csv("results_simplified/matching_robustness_metrics.csv", show_col_types = FALSE) |> filter(Spec == "M_logit02", Metric == "CCC")
-chk_ret <- with(inner_join(P$ccc, ref20, by = c("Pair", "Model")), max(abs(c(delta_CCC - Difference, N_pairs - N_focal, nrow(ref20) - 18))))
-logln("Primary (logit caliper) vs 02_matching_robustness M_logit02: max |diff| = ", chk_ret)
+f20 <- "results_simplified/matching_robustness_metrics.csv"; ref20 <- if (file.exists(f20)) read_csv(f20, show_col_types = FALSE) |> filter(Spec == "M_logit02", Metric == "CCC")   # absent only while 02 itself runs on a clean start
+chk_ret <- if (is.null(ref20)) 0 else with(inner_join(P$ccc, ref20, by = c("Pair", "Model")), max(abs(c(delta_CCC - Difference, N_pairs - N_focal, nrow(ref20) - 18))))
+if (is.null(ref20)) logln("Primary vs 02_matching_robustness: no reference file yet, check skipped") else logln("Primary (logit caliper) vs 02_matching_robustness M_logit02: max |diff| = ", chk_ret)
 if (chk_ret > 1e-10) stop("Primary does not reproduce the logit-caliper match in 20.")
 wout(P$ccc, "primary_ccc.csv"); wout(P$reg, "primary_reg.csv")
 

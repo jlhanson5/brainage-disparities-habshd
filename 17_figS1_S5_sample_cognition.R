@@ -1,7 +1,7 @@
 # Figs. S1 (sample by scanner) and S5 (brain-age gap vs cognition)
 #   A. Sample by group, scanner and age
 #   B. Brain-age gap vs cognition, by group (reads supplement_bag_cognition.csv from 03_primary_analysis.R)
-suppressMessages(library(tidyverse))
+suppressMessages(library(tidyverse)); dir.create("plots_simplified", showWarnings = FALSE)
 L <- readLines("03_primary_analysis.R"); i <- grep("stopifnot\\(nrow\\(df\\) == 2898\\)", L)
 eval(parse(text = L[c(grep("^ba_models <-", L):grep("^R225_DIR", L), grep("^df <- read_csv", L)[1]:i)]))
 ink <- "#191919"; ink2 <- "#666666"

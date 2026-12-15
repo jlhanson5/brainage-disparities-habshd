@@ -8,7 +8,12 @@ Six brain age algorithms (brainageR, USC, DeepBrainNet, ENIGMA, XGBoost [Kaufman
 
 ## Run order
 
-Prerequisites from the earlier pipeline (`legacy/`): `legacy/08_scanner_corrected.R` writes the scanner offsets (`results/scanner_offsets.csv`), and `legacy/04_main_matched_sc.R` writes the reference results that `03` reproduces as a check.
+From a clean start, run these four first, in this order, then `02` to `22` in number order:
+
+1. `legacy/04_main_matched.R`: reference results that `legacy/08` reproduces as a check.
+2. `legacy/08_scanner_corrected.R`: the scanner offsets (`results/scanner_offsets.csv`).
+3. `01_scanner_corrected_input.R`: the scanner-corrected input file.
+4. `legacy/04_main_matched_sc.R`: reference results that `03` reproduces as a check.
 
 | Script | Purpose | Paper |
 |---|---|---|
@@ -32,8 +37,9 @@ Prerequisites from the earlier pipeline (`legacy/`): `legacy/08_scanner_correcte
 | `19_supplementary_tables.R` | Supplementary tables S1-S10 | Tables S1-S10 |
 | `20_table1.R` | Sample characteristics with tests of group differences | Table 1 |
 | `21_mexican_white_scanner_checks.R` | Mexican American vs White within the Skyra and with scanner matched | Results 3.5 |
+| `22_age_caliper.R` | Primary matching plus a 1-year caliper on age | Results 3.6 |
 
-`legacy/` holds the original-submission and first-revision pipelines. `archive/` holds figure design variants and analyses that were not adopted, kept for the record.
+`legacy/` holds the original-submission and first-revision pipelines. Two of its scripts support statements in the response to reviewers: `legacy/02_main_analysis_revision_sc.R` (entropy balancing) and `legacy/11_minimal_retention_check.R` (regression on the full sample). `archive/` holds figure design variants and analyses that were not adopted, kept for the record.
 
 R 4.6.2; MatchIt 4.8.2, cobalt, sandwich, lmtest, tidyverse, patchwork.
 

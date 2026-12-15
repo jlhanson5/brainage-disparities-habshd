@@ -1,5 +1,5 @@
 # Fig. 3 (was Fig. 2 until Dec 14): adjustment ladder, primary metrics only (CCC, bias, MAE) (Dec 14). Reads results_simplified/adjustment_ladder.csv (26).
-suppressMessages(library(tidyverse))
+suppressMessages(library(tidyverse)); dir.create("plots_simplified", showWarnings = FALSE)
 lad <- read_csv("results_simplified/adjustment_ladder.csv", show_col_types = FALSE)
 lab_model <- c(brainageR_BA = "brainageR", USC_BA = "USC", ANTS_BA = "DeepBrainNet",
                ENIGMA_BA = "ENIGMA", Kaufmann_BA = "XGBoost", Pyment_BA = "Pyment")   # Fig. 2 order (Dec 14)

@@ -16,7 +16,7 @@
 # (primary_reg.csv) are cluster-robust regression estimates; they differ by <= 0.08 yr.
 # Output: plots_simplified/fig1_all_metrics.{png,pdf}
 # =============================================================================
-suppressMessages(library(tidyverse))
+suppressMessages(library(tidyverse)); dir.create("plots_simplified", showWarnings = FALSE)
 # Optional override (used by archive/30_fig1_bias_colour_options.R): set `fig1_opt` before sourcing.
 #   bias_split: colour bias by direction (Younger = first group's brain age set lower; Older = higher)
 #   cols/lights/labs: named by Worse, Better, and Level or Younger/Older; words: print younger/older under bias values
