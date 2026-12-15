@@ -43,7 +43,7 @@ fig1_adopted <- list(bias_split = TRUE, words = TRUE, drop_rmse = TRUE,   # no m
   title = "Group differences by metric, and which adjustments each survives",
   subtitle = paste0("Fill: primary analysis (solid = BH-significant; pale = p < .05 uncorrected; grey = not significant). CCC, MAE and bias are primary; r (grey label) is secondary.",
     "\nBorders (outer to inner): the difference keeps a 95% CI excluding 0, in the same direction, when adding education and diagnosis,\nthen health and WMH, then in cognitively unimpaired participants only."),
-  caption = "MAE, bias in years. Primary analysis: matched 1:1 on age, sex and scan quality; brain age corrected for scanner. CCC, r: paired bootstrap (10,000); bias, MAE: cluster-robust regression.\nBH correction by family: CCC (18 tests), bias and MAE together (36), r (18).\nAlgorithms ordered by the size of their group gaps (mean absolute bias difference across the three comparisons). WMH = white matter hyperintensities. RMSE is reported in Table S1.")
+  caption = "MAE, bias in years. Primary analysis: matched 1:1 on age, sex and scan quality; brain age corrected for scanner. CCC, r: paired bootstrap (10,000); bias, MAE: cluster-robust regression.\nBH correction by family: CCC (18 tests), bias and MAE together (36), r (18).\nAlgorithms ordered by the size of their group gaps (mean absolute bias difference across the three comparisons). WMH = white matter hyperintensities. RMSE is reported in Table S2.")
 opt <- modifyList(list(bias_split = FALSE, words = FALSE,
                        cols = c(Worse = "#e5484d", Better = "#2f7fdc", Level = "#7d5ac6"),
                        lights = c(Worse = "#f6c4c5", Better = "#c4daf5", Level = "#dcd2f0"),

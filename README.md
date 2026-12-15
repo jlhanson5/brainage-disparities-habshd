@@ -13,22 +13,22 @@ Prerequisites from the earlier pipeline (`legacy/`): `legacy/08_scanner_correcte
 | Script | Purpose | Paper |
 |---|---|---|
 | `01_scanner_corrected_input.R` | Subtract each algorithm's Vida1 - Skyra offset (estimated in White and Mexican American participants) | |
-| `02_matching_robustness.R` | Matching variants (caliper 0.1, Mahalanobis, full matching) | Fig. S6, Table S9 |
-| `03_primary_analysis.R` | Primary analysis: 1:1 propensity matching on age, sex and Euler number (logit caliper 0.2); CCC, bias, MAE, r, RMSE; BH within metric. Sensitivity analyses; brain-age gap vs cognition | Fig. 2, Tables S1, S2, S8 |
-| `04_scanner_offsets_variants_cognition.R` | Per-group scanner offsets; offset-correction variants; CDR-SB and Trails B | Tables S4a, S4c, S8 |
-| `05_idp.R` | Conventional brain measures vs age | Fig. S4, Table S7 |
-| `06_scanner_variance.R` | Does the Vida1 change the spread or slope of brain age? | Table S4b |
-| `07_combat.R` | ComBat-harmonized brain age | Table S4d |
-| `08_vida1_variants.R` | Vida1-only analyses | Fig. S3, Table S5 |
+| `02_matching_robustness.R` | Matching variants (caliper 0.1, Mahalanobis, full matching) | Fig. S6, Table S4 |
+| `03_primary_analysis.R` | Primary analysis: 1:1 propensity matching on age, sex and Euler number (logit caliper 0.2); CCC, bias, MAE, r, RMSE; BH within metric. Sensitivity analyses; brain-age gap vs cognition | Fig. 2, Tables S2, S5, S10 |
+| `04_scanner_offsets_variants_cognition.R` | Per-group scanner offsets; offset-correction variants; CDR-SB and Trails B | Tables S7a, S7e, S10 |
+| `05_idp.R` | Conventional brain measures vs age | Fig. S4, Table S9 |
+| `06_scanner_variance.R` | Does the Vida1 change the spread or slope of brain age? | Table S7b |
+| `07_combat.R` | ComBat-harmonized brain age | Table S7c |
+| `08_vida1_variants.R` | Vida1-only analyses | Fig. S3, Table S6 |
 | `09_allspec_boot.R` | Bootstrap of every metric across specifications (feeds the metric gallery) | |
-| `10_scanner_bounds.R` | Scanner tipping points; ComBat in steps | Tables S4e, S6 |
+| `10_scanner_bounds.R` | Scanner tipping points; ComBat in steps | Tables S7d, S8 |
 | `11_adjustment_ladder.R` | Adjustment ladder (raw to cognitively unimpaired only) | Figs. 2 (borders), 3 |
 | `12_fig1_scatter.R` | Brain age vs chronological age | Fig. 1 |
 | `13_fig2_all_metrics.R` | Group differences in every metric | Fig. 2 |
 | `14_fig3_adjustment_ladder.R` | Adjustment ladder figure | Fig. 3 |
 | `15_figS_supplement.R` | Supplementary figures | Figs. S2, S3, S4, S6 |
 | `17_figS1_S5_sample_cognition.R` | Age by scanner; brain-age gap vs cognition | Figs. S1, S5 |
-| `18_metric_gallery.R` | Metric gallery; matched-sample retention table | Table S10 |
+| `18_metric_gallery.R` | Metric gallery; matched-sample retention table | Table S3 |
 | `19_supplementary_tables.R` | Supplementary tables S1-S10 | Tables S1-S10 |
 | `20_table1.R` | Sample characteristics with tests of group differences | Table 1 |
 | `21_mexican_white_scanner_checks.R` | Mexican American vs White within the Skyra and with scanner matched | Results 3.5 |
