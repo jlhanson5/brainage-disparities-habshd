@@ -67,6 +67,20 @@ write_csv(age, file.path(out, "TableS5b_age_strata_test.csv"))
 tabs[[length(tabs) + 1]] <- list(k = "5b", title = "Does the concordance gap differ by age stratum?",
   note = "Bootstrap test of the 65+ minus 50-64 difference in ΔCCC (10,000 resamples); q: BH across 18 tests. Age SDs show that matched groups covered similar age ranges within each stratum.", d = age)
 
+# ---- S5c correlations in every analysis (African American vs White) -----------------
+r_all <- bind_rows(R("allspec_metrics_boot.csv"),
+                   R("matching_robustness_metrics.csv") |> filter(Spec != "M_logit02"),      # = primary
+                   R("vida1_variants_metrics.csv") |> filter(Spec != "V1_min")) |>           # = V1_vida1_uncorrected
+  filter(Metric == "r", Pair == "AA_vs_WA") |>
+  mutate(Analysis = factor(lab_spec[Spec], lab_spec[c("P_primary", sens_specs, "CB_combat", "M_logit01", "M_mahal", "M_full",
+                                                     "V1_vida1_uncorrected", "V1_edu", "V1_edu01", "V1_full_edu", "V1_health", "V1_mahal_edu")]),
+         Algorithm = factor(lab_model[Model], lab_model), cell = paste0(f3(Difference), " [", f3(ci_lo), ", ", f3(ci_hi), "]")) |>
+  arrange(Analysis, Algorithm) |> select(Analysis, Algorithm, cell) |> pivot_wider(names_from = Algorithm, values_from = cell)
+stopifnot(nrow(r_all) == 18, !anyNA(r_all))
+write_csv(r_all, file.path(out, "TableS5c_correlations.csv"))
+tabs[[length(tabs) + 1]] <- list(k = "5c", title = "Pearson correlations with chronological age in every analysis, African American vs White",
+  note = "Difference in r [95% CI], African American minus White, by algorithm; negative = brain age tracks chronological age less closely in African American participants. Paired bootstrap (10,000). Descriptive (no multiplicity correction); corrected tests for the primary analysis are in Table S2.", d = r_all)
+
 # ---- S1 scanner by group --------------------------------------------------------
 Lsrc <- readLines("scripts/analysis/03_primary_analysis.R"); i <- grep("stopifnot\\(nrow\\(df\\) == 2898\\)", Lsrc)[1]
 eval(parse(text = Lsrc[c(grep("^ba_models <-", Lsrc):grep("^R225_DIR", Lsrc), grep("^df <- read_csv", Lsrc)[1]:i)]))
