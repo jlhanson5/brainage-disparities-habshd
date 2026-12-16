@@ -1,5 +1,5 @@
 # =============================================================================
-# Supplementary tables S1-S10.
+# Supplementary tables S1-S9.
 # Numbered by first mention in the manuscript. Reads results_simplified/
 # (current pipeline) and, for two tables, results/ (earlier pipeline; flagged in the notes).
 # Writes ../supplementary_tables/TableS<k>_<name>.csv and supplementary_tables.html.
@@ -116,22 +116,7 @@ s5 <- R("vida1_variants_metrics.csv") |> transmute(Spec, Pair, Model, Metric, es
 add(6, "vida1_only", "Within a single scanner: Vida1 scans only, uncorrected brain age",
     "Each row re-matched within the Vida1. Full matching uses ATT weights; its sample size is the effective sample size of the comparison group. Descriptive (no multiplicity correction).", s5)
 
-# ---- S8 scanner tipping points ------------------------------------------------------
-tp <- R("scanner_bounds_ccc_tipping.csv") |> std() |> arrange(Comparison, Algorithm) |>
-  transmute(Comparison, Algorithm, `Observed ΔCCC` = f3(dCCC0), `95% CI` = paste0("[", f3(ci_lo0), ", ", f3(ci_hi0), "]"),
-            `AA-only offset for CI to reach 0 (years)` = ifelse(is.na(delta_ci0), "> 4", f2(delta_ci0)),
-            `AA-only spread factor for CI to reach 0` = ifelse(is.na(k_ci0), "> 1.5", f2(k_ci0)))
-tb <- R("scanner_bounds_bias.csv") |> filter(excl0) |> std() |> arrange(Comparison, Algorithm) |>
-  transmute(Comparison, Algorithm, `Bias difference (years)` = f2(estimate), `95% CI` = paste0("[", f2(conf.low), ", ", f2(conf.high), "]"),
-            `AA-only offset for CI to reach 0 (years)` = f2(abs(delta_to_ci0)), `Algorithm's own White vs Mexican American offset gap` = f2(abs(WA_MA_offset_diff)),
-            `Ratio to 0.83-year yardstick` = f2(ratio_to_benchmark))
-for (x in list(list("a", "tipping_ccc", "Scanner tipping points: concordance (offset and spread)", "Smallest hypothetical African American-only scanner offset, or spread factor, at which the 95% CI of ΔCCC first includes 0 (grid up to 4 years and 1.5). Yardstick: largest measurable White vs Mexican American offset gap, 0.83 years; USC's measured Vida1/Skyra spread ratio, 1.11.", tp),
-               list("b", "tipping_bias", "Scanner tipping points: bias", "Offset at which the bias difference's 95% CI first includes 0. Only differences significant in the primary analysis.", tb))) {
-  write_csv(x[[5]], file.path(out, sprintf("TableS8%s_%s.csv", x[[1]], x[[2]])))
-  tabs[[length(tabs) + 1]] <- list(k = paste0("8", x[[1]]), title = x[[3]], note = x[[4]], d = x[[5]])
-}
-
-# ---- S9 conventional brain measures --------------------------------------------------
+# ---- S8 conventional brain measures --------------------------------------------------
 lab_idp <- c(MeanThick = "Mean cortical thickness", MetaROI = "AD-signature thickness", BrainVol_ICV = "Brain volume / ICV", Hippo_ICV = "Hippocampal volume / ICV")
 s7 <- bind_rows(R("idp_age_assoc_primary.csv"), R("idp_age_assoc_combat.csv"), R("idp_age_assoc_vida1.csv")) |> std() |>
   mutate(Version = factor(c(P_primary = "Primary (scanner-corrected)", CB_combat = "ComBat", V1_vida1_uncorrected = "Vida1 only, uncorrected")[Spec],
@@ -139,10 +124,10 @@ s7 <- bind_rows(R("idp_age_assoc_primary.csv"), R("idp_age_assoc_combat.csv"), R
          Measure = factor(lab_idp[IDP], lab_idp)) |> arrange(Version, Comparison, Measure) |>
   transmute(Version, Comparison, Measure, Pairs = N_pairs, `r first group` = f3(r_focal), `r second group` = f3(r_comparison),
             `Difference in strength (-r)` = f3(delta_strength), `95% CI` = paste0("[", f3(ci_lo), ", ", f3(ci_hi), "]"), p = fp(p), q = fp(p_adj))
-add(9, "conventional_measures", "Age associations of conventional brain measures, by group",
+add(8, "conventional_measures", "Age associations of conventional brain measures, by group",
     "Difference in strength of the age association (-r, first group minus second; negative = weaker in first group). Paired bootstrap; q: BH within version (12 tests).", s7)
 
-# ---- S10 brain-age gap vs cognition ----------------------------------------------------
+# ---- S9 brain-age gap vs cognition ----------------------------------------------------
 lab_pred <- c(Impaired = "Impaired vs unimpaired", z_MMSE_worse = "MMSE (per SD worse)", z_SEVLT_worse = "SEVLT delayed recall (per SD worse)",
               z_CDRSB_worse = "CDR Sum of Boxes (per SD worse)", z_TrailsB_worse = "Trails B (per SD worse)")
 cg <- function(d, src) d |> mutate(Model = factor(lab_model[Model], lab_model), Outcome = factor(lab_pred[Predictor], lab_pred),
@@ -152,7 +137,7 @@ cg <- function(d, src) d |> mutate(Model = factor(lab_model[Model], lab_model), 
   transmute(Outcome, Algorithm = Model, Estimate, N, `Years per unit` = f2(estimate), `95% CI` = paste0("[", f2(conf.low), ", ", f2(conf.high), "]"), p = fp(p.value), q = fp(p_adj))
 s8 <- bind_rows(cg(R("supplement_bag_cognition.csv"), "current"),
                 cg(R("supplement_bag_cognition_extra.csv"), "current"))
-add(10, "bag_cognition", "Brain-age gap and cognition, by group",
+add(9, "bag_cognition", "Brain-age gap and cognition, by group",
     "Brain-age gap regressed on each outcome within group, adjusted for age, sex, education, Euler number and interview language; HC3 CIs. Differences vs White from interaction models; q: BH within outcome and estimate type. Trails B time log-transformed before standardizing.", s8)
 
 # ---- S4 matching robustness -------------------------------------------------------------
